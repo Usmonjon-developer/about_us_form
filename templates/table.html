@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mijozlar ro'yxati</title>
+  <link rel="stylesheet" href="{% static 'css/table.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Mijozlar ro'yxati</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ism</th>
+          <th>Familiya</th>
+          <th>Telefon raqam</th>
+          <th>Email</th>
+          <th>Xabar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for customer in customers %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ customer.first_name }}</td>
+          <td>{{ customer.last_name }}</td>
+          <td>{{ customer.phone_number }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.message }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="empty">Mijozlar mavjud emas</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
